@@ -69,9 +69,7 @@ we can configure our primary keys and Identities through FluentAPI as the next e
     oMapperInstance.Configuration(i =>
             {
                 i.For<Category>().PrimaryKey(x => x.id)
-                                 .Identity(x => x.id)
-                                // .BindFrom()
-                                // .BindTo()
+                                 .Identity(x => x.id)                           
                                 ;
 
                 //i.For<Product>().PrimaryKey(x => x.name)
@@ -111,9 +109,6 @@ And finally you can start to use the ORM instance like this:
             c2.name = "Sports_updated";
             c3.name = "Eletronics_updated";
 
-            // mapper.UpdateMany(c1, c2, c3);
-            //mapper.Update(c1);
-
             mapper.Submit();
 
             IList<Category> categories = mapper.Select<Category>();
@@ -132,10 +127,10 @@ And finally you can start to use the ORM instance like this:
             }
 
             mapper.Delete(c1);
-
-            // mapper.Update(c3);
             mapper.Submit();
 
+
+You will see that identity properties will receive their identity automatically and also, only updated properties take place in the Update Command created by OMapper at runtime. Deletion is pretty much done with the primary key.
 
 
 If you want to see the full usage of this framework, please have a look into the ConsoleApplication that makes the benchmarks between Entity Framework vs OMapper [here](https://github.com/goncalod/csharp/blob/master/src/CustomComponentsFramework/CustomComponents.ConsoleApplication/OMapperProgram.cs)
