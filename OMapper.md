@@ -1,4 +1,4 @@
-## Let you choose eager or contextualized instances that talk directly with database as a ORM between Dapper and Entity Framework.
+Choose an eager ORM or contextualized ORM that talk directly with database with features/potential between Dapper and Entity Framework.
 
 Of course I am not competing with Entity Framework features, since they work are much more enhanced than in OMapper. I also need to be pragmatic enough and assume that they have a whole team concentrated in their Entity Framework code.
 The whole point here was to learn how guys out there make an ORM and mainly the reason was to create something better/richer than Dapper following the same idea of Contextualized Instances as DbContext or ObjectContext.
