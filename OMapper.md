@@ -77,3 +77,68 @@ we can configure our primary keys and Identities through FluentAPI as the next e
                 //i.For<Product>().PrimaryKey(x => x.name)
                 //                .Identity(x => x.id);
             });
+
+
+And finally you can start to use the ORM instance like this:
+
+
+    Category c1 = new Category
+            {
+                name = "Kitchen",
+                creationDate = DateTime.Now,
+                lastModifiedDate = DateTime.Now
+            };
+
+            Category c2 = new Category
+            {
+                name = "Sports",
+                creationDate = DateTime.Now,
+                lastModifiedDate = DateTime.Now
+            };
+
+            Category c3 = new Category
+            {
+                name = "Eletronics",
+                creationDate = DateTime.Now,
+                lastModifiedDate = DateTime.Now
+            };
+
+            mapper.InsertMany(c1, c2, c3);
+            //mapper.Insert(c2);
+            //mapper.Insert(c3);
+
+            c1.name = "kitchen_updated";
+            c2.name = "Sports_updated";
+            c3.name = "Eletronics_updated";
+
+            // mapper.UpdateMany(c1, c2, c3);
+            //mapper.Update(c1);
+
+            mapper.Submit();
+
+            IList<Category> categories = mapper.Select<Category>();
+
+            if (categories.Count > 0)
+            {
+                categories[0].lastModifiedDate = DateTime.Now;
+                categories[0].name += "updated";
+            }
+
+            if (categories.Count > 1)
+            {
+                categories[1].lastModifiedDate = DateTime.Now;
+                categories[1].name += "updated";
+                categories[1].extraInfo = "ExtraINFO here";
+            }
+
+            mapper.Delete(c1);
+
+            // mapper.Update(c3);
+            mapper.Submit();
+
+
+
+If you want to see the full usage of this framework, please have a look into the ConsoleApplication that makes the benchmarks between Entity Framework vs OMapper [here](https://github.com/goncalod/csharp/blob/master/src/CustomComponentsFramework/CustomComponents.ConsoleApplication/OMapperProgram.cs)
+
+
+
