@@ -41,7 +41,8 @@ Lets imagine we have 2 classes, a Category and a Product.
 
 Now lets imagine that we have our database that matches the same model as this:
 
-    `CREATE TABLE [dbo].[Category](
+    `
+    CREATE TABLE [dbo].[Category](
 	[id] [int] IDENTITY(1,1) NOT NULL,
 	[name] [nvarchar](max) NOT NULL,
 	[creationDate] [date] NOT NULL DEFAULT (getdate()),
@@ -49,7 +50,7 @@ Now lets imagine that we have our database that matches the same model as this:
 	[extraInfo] [nvarchar](max) NULL
 );
 
-CREATE TABLE [dbo].[Product](
+    CREATE TABLE [dbo].[Product](
 	[id] [int] IDENTITY(1,1) NOT NULL,
 	[categoryId] [int] NOT NULL,
 	[name] [nvarchar](max) NOT NULL,
