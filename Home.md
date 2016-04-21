@@ -16,6 +16,16 @@ My own developed ORM written from scratch. I've started to code OMapper in 2012.
 Now in 2016 I've improved it and I make it very similiar with .NET EntityFramework. All those operations are put on old until Submit is called, where opens a transaction and sends all those commands to database. Only updated properties from the objects are sent within the Update command avoiding contention in SQL as EntityFramework does. ChangeTracking system is implemented to perform Update operation minimal, Insert operation stores respectivelly the ID from database into the respective CLR object. 
 With this ORM you can also return until 3 ResultSets in a statement and map to at least 3 different Lists of objects. With this implementation you can choose if you prefer use Context (transaction based), Eager Execution (method call reflects in a connection being open and the command being sent per call) or even super light-weight CLR Mapping where Select operations are able to map projections into CLR Objects
 
+EntityFramework benchmark:
+
+![](http://s31.postimg.org/443au2i63/ef_white_1000.png)
+
+
+
+OMapper benchmark:
+
+![](http://s31.postimg.org/lsv1lotx7/OMapper_white_10000.png)
+
 
 
 
