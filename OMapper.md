@@ -13,7 +13,8 @@ I'll drop here a small example of how you can use OMapper or one of OMapper conc
 Lets imagine we have 2 classes, a Category and a Product.
 
 
-    ` public class Category
+    `
+ public class Category
     {
         //[Identity]
         //[PrimaryKey] --> this is removed, now we use OMapper.Configure() method to configure instead of use custom attributes.
@@ -36,4 +37,5 @@ Lets imagine we have 2 classes, a Category and a Product.
         public DateTime creationDate { get; set; }
         public DateTime lastModifiedDate { get; set; }
         public String extraInfo { get; set; }
-    }`
+    }
+    `
