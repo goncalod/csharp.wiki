@@ -30,11 +30,57 @@ Lets imagine we have 2 classes, a Category and a Product.
     {
         [Identity]
         [PrimaryKey]
-        public int id { get; set; }
-        public int categoryId { get; set; }
-        public string name { get; set; }
-        public DateTime creationDate { get; set; }
-        public DateTime lastModifiedDate { get; set; }
-        public String extraInfo { get; set; }
+        public virtual int id { get; set; }
+        public virtual int categoryId { get; set; }
+        public virtual string name { get; set; }
+        public virtual DateTime creationDate { get; set; }
+        public virtual DateTime lastModifiedDate { get; set; }
+        public virtual String extraInfo { get; set; }
     }
     `
+
+Now lets imagine that we have our database that matches the same model as this:
+
+    `CREATE TABLE [dbo].[Category](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[name] [nvarchar](max) NOT NULL,
+	[creationDate] [date] NOT NULL DEFAULT (getdate()),
+	[lastModifiedDate] [date] NOT NULL,
+	[extraInfo] [nvarchar](max) NULL
+);
+
+CREATE TABLE [dbo].[Product](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[categoryId] [int] NOT NULL,
+	[name] [nvarchar](max) NOT NULL,
+	[creationDate] [date] NOT NULL,
+	[lastModifiedDate] [date] NOT NULL,
+	[extraInfo] [nvarchar](max) NULL,
+	
+	foreign key([categoryId]) references Category([id])
+);
+`
+
+
+Now we need to create an ORM instance that receives a connection string and will be talking with that storage all the time.
+
+    `
+     OMapperContextExecuter oMapperInstance = new OMapperContextExecuter(CONNECTION_STRING);
+    `
+
+now we can configure our primary keys and Identities through FluentAPI as the next example:
+
+    `
+    oMapperInstance.Configuration(i =>
+            {
+                i.For<Category>().PrimaryKey(x => x.id)
+                                 .Identity(x => x.id)
+                                // .BindFrom()
+                                // .BindTo()
+                                ;
+
+                //i.For<Product>().PrimaryKey(x => x.name)
+                //                .Identity(x => x.id);
+            });
+    `
+
