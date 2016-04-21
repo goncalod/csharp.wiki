@@ -1,6 +1,8 @@
-Welcome to my github page.
+Welcome to my github page folks.
+I hope you'll be happy looking the stuff that I have here.
+Personally I am very happy that you end up here with curiosity about stuff that I do.
 
-I am very happy that you end up in my page.
+Here I have some projects, research, curious stuff that I like to do and look more in depth.
 
 
 Here you can find OMapper, CodeToUMLNotation and also you can see have access to the structure of my solution with all my code with implementations from low level synchronizers, collections, thread-pool, sorting algorithms, until more abstract code for Winforms, Webforms and MVC helpers.
@@ -39,4 +41,4 @@ A windows form application that helps me to connect classes and make a UML struc
 
 
 
-![](http://s31.postimg.org/4eu5mo0or/code_To_UML.png)
+![](http://s31.postimg.org/4o1dng96j/code_To_UML.png)
