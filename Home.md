@@ -17,7 +17,7 @@ Now in 2016 I've improved it and I make it very similiar with .NET EntityFramewo
 With this ORM you can also return until 3 ResultSets in a statement and map to at least 3 different Lists of objects. With this implementation you can choose if you prefer use Context (transaction based), Eager Execution (method call reflects in a connection being open and the command being sent per call) or even super light-weight CLR Mapping where Select operations are able to map projections into CLR Objects
 
 
-![](http://s31.postimg.org/3rbwnvzw7/ef_white_1000.png)
+[url=http://postimg.org/image/3rbwnvzw7/][img]http://s31.postimg.org/3rbwnvzw7/ef_white_1000.png[/img][/url]
 
 
 
