@@ -40,7 +40,6 @@ Lets imagine we have 2 classes, a Category and a Product.
 
 Now lets imagine that we have our database that matches the same model as this:
 
-    `
     CREATE TABLE [dbo].[Category](
 	[id] [int] IDENTITY(1,1) NOT NULL,
 	[name] [nvarchar](max) NOT NULL,
@@ -59,18 +58,14 @@ Now lets imagine that we have our database that matches the same model as this:
 	
 	foreign key([categoryId]) references Category([id])
 );
-`
 
 
 Now we need to create an ORM instance that receives a connection string and will be talking with that storage all the time.
 
-    `
-     OMapperContextExecuter oMapperInstance = new OMapperContextExecuter(CONNECTION_STRING);
-    `
+    OMapperContextExecuter oMapperInstance = new OMapperContextExecuter(CONNECTION_STRING);
 
-now we can configure our primary keys and Identities through FluentAPI as the next example:
+we can configure our primary keys and Identities through FluentAPI as the next example:
 
-    `
     oMapperInstance.Configuration(i =>
             {
                 i.For<Category>().PrimaryKey(x => x.id)
@@ -82,5 +77,3 @@ now we can configure our primary keys and Identities through FluentAPI as the ne
                 //i.For<Product>().PrimaryKey(x => x.name)
                 //                .Identity(x => x.id);
             });
-    `
-
